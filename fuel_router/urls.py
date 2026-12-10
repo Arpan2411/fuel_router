@@ -15,10 +15,14 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from routing.views import route_plan
+from django.urls import path, re_path
+from routing.views import route_plan, custom_404, custom_500
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("api/route/", route_plan, name="route-plan"),
+    path("api/route", route_plan, name="route-plan-no-slash"),
+    re_path(r"^.*$", custom_404),
 ]
+handler404 = custom_404
+handler500 = custom_500

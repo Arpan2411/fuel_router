@@ -8,6 +8,25 @@ from django.views.decorators.http import require_http_methods
 from .optimizer import engine
 
 
+def custom_404(request, exception=None):
+    return JsonResponse(
+        {
+            "error": "Endpoint not found.",
+            "requested_path": request.path,
+            "available_endpoints": {
+                "route_optimizer": "/api/route/?start=<City, ST>&end=<City, ST>"
+            },
+        },
+        status=404,
+    )
+
+
+def custom_500(request):
+    return JsonResponse(
+        {"error": "Internal server error. Please try again."},
+        status=500,
+    )
+
 def validate_us_coords(lat: float, lon: float, label: str):
     if not (-90 <= lat <= 90 and -180 <= lon <= 180):
         raise ValueError(f"Invalid latitude/longitude values for '{label}'.")
