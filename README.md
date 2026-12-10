@@ -27,7 +27,7 @@ Given a start and end location, the API finds the driving route, identifies fuel
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
+git clone <https://github.com/Arpan2411/fuel_router.gityour-repo-url>
 cd fuel_router
 ```
 
